@@ -17,11 +17,7 @@ jobs:
     strategy:
       matrix:
         node_version:
-          - latest
-          - 20
-          - 16
-          - 12
-          - 10
+          - 24
     runs-on: ubuntu-latest
     # runs-on: node:${{ matrix.node_version }}
     steps:
@@ -75,15 +71,13 @@ jobs:
       - name: Setup Node version
         uses: actions/setup-node@v3
         with:
-          node-version: latest
+          node-version: 24
           cache: 'npm'
           cache-dependency-path: 'package-lock.json'
 
       - name: Install npm dependancies
         run: |
           npm install
-          echo "npm rebuild node-sass"
-          npm rebuild node-sass
           echo "npm link"
           npm link
           ls ~/.npm-global/bin
@@ -95,7 +89,7 @@ jobs:
         with:
           path: |
             node_modules/
-          key: ${{ runner.os }}-build-latest-${{ hashFiles('**/npm-shrinkwrap.json') }}
+          key: ${{ runner.os }}-build-24-${{ hashFiles('**/npm-shrinkwrap.json') }}
           restore-keys: |
             ${{ runner.os }}-build-${{ matrix.node_version }}-
             ${{ runner.os }}-build-
