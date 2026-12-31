@@ -25,7 +25,9 @@ import 'angular-ui-sortable';
 import 'tinymce/tinymce';
 import 'tinymce/plugins/autoresize';
 import 'tinymce/plugins/table';
-import 'tinymce/themes/modern/theme';
+import 'tinymce/icons/default';
+import 'tinymce/themes/silver';
+import 'tinymce/models/dom';
 // do not import skins.
 // they are copied directly by the legacy builder.
 import 'angular-ui-tinymce';
