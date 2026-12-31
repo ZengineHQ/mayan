@@ -1,0 +1,14 @@
+{
+  "extends": "@parcel/config-default",
+  "resolvers": ["./parcel/resolver.js", "..."],
+  "transformers": {
+    "wrapper/index.html": ["./parcel/transformer.js", "..."],
+    "wrapper/plugin.js": ["./parcel/transformer.js", "..."],
+    "wrapper/plugin.scss": ["./parcel/transformer.js", "..."],
+    "*.ng-template": ["./parcel/passthrough.js"]
+  },
+  "packagers": {
+    "*.ng-template": "@parcel/packager-raw"
+  },
+  "reporters": ["...", "./parcel/reporter.js"]
+}
