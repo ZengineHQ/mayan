@@ -1,4 +1,5 @@
 .cache
+.parcel-cache
 .legacy-output
 .vscode
 dist

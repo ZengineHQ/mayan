@@ -11,16 +11,18 @@
 	],
 	"scripts": {
 		"start": "rm -rf dist; parcel serve wrapper/index.html --https",
-		"build": "npm i && rm -rf dist; parcel build wrapper/index.html --no-cache",
+		"build": "npm i && rm -rf dist; parcel build wrapper/index.html --no-cache --no-scope-hoist",
 		"lint-legacy": "npm run lint-wrapper && npm run lint-src && echo 'Successfully Linted!'",
 		"lint-wrapper": "eslint -c ./.eslintrc-wrapper.json ./wrapper",
 		"lint-src": "eslint -c ./.eslintrc-src.json ./src"
 	},
 	"devDependencies": {
 		"@babel/core": "^7.29.0",
+		"@parcel/plugin": "^2.16.4",
+		"@parcel/transformer-sass": "^2.16.4",
+		"acorn": "^8.19.2",
 		"eslint": "^6.6.0",
-		"parcel-bundler": "^1.12.3",
-		"parcel-plugin-zengine-migrator": "github:ZengineHQ/parcel-plugin-zengine-migrator",
+		"parcel": "^2.16.4",
 		"sass": "^1.22.12"
 	},
 	"legacyDependencies": {},
@@ -50,5 +52,14 @@
 		"tinymce": "^8.11.1",
 		"ui-select": "^0.19.8",
 		"zn-filter-matcher": "1.2.3"
+	},
+	"alias": {
+		"crypto": false
+	},
+	"@parcel/transformer-css": {
+		"errorRecovery": true
+	},
+	"overrides": {
+		"@lezer/lr": "1.4.13"
 	}
 }
