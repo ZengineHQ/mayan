@@ -397,7 +397,7 @@ Therefore, this project forms the basis for converting "legacy" plugins into ful
 
 ## Build Process Nuances
 
-The Zengine Legacy Wrapper uses Parcel (version 1.12.3) to transpile, serve, and build plugin source code. See the [parcel documentation](https://parceljs.org/) for a closer look into the various options available to you through this tool. A special [parcel plugin](https://github.com/ZengineHQ/parcel-plugin-zengine-migrator) was built to do the Zengine-specific heavy lifting behind the scenes.
+The Zengine Legacy Wrapper uses Parcel (version 2) to transpile, serve, and build plugin source code. See the [parcel documentation](https://parceljs.org/) for a closer look into the various options available to you through this tool. The Zengine-specific heavy lifting is done by the local Parcel plugins in `./parcel`, wired up in `.parcelrc`. They are a port of the Parcel 1 [parcel plugin](https://github.com/ZengineHQ/parcel-plugin-zengine-migrator), which does not run on Parcel 2.
 
 With that in mind, here are a few nuances to be aware of during the build process
 
